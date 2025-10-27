@@ -1,0 +1,70 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+
+print("Weather Data Visualization")
+print("1. Daily Data")
+print("2. Weekly Data")
+print("3. Monthly Data")
+
+choice = int(input("Enter your choice (1-3): "))
+
+if choice == 1:
+    n = int(input("Enter number of days: "))
+    labels = [f"Day {i+1}" for i in range(n)]
+elif choice == 2:
+    n = int(input("Enter number of weeks: "))
+    labels = [f"Week {i+1}" for i in range(n)]
+elif choice == 3:
+    n = int(input("Enter number of months: "))
+    labels = [f"Month {i+1}" for i in range(n)]
+else:
+    print("Invalid choice!")
+    exit()
+
+highs = []
+lows = []
+
+print("\nEnter temperature data:")
+for i in range(n):
+    high = float(input(f"  {labels[i]} - High Temp (°C): "))
+    low = float(input(f"  {labels[i]} - Low Temp (°C): "))
+    highs.append(high)
+    lows.append(low)
+
+
+highs = np.array(highs)
+lows = np.array(lows)
+
+avg_temp = np.mean((highs + lows) / 2)
+
+print("\n------ Weather Analysis ------")
+print("Average Temperature:", round(avg_temp, 2), "°C")
+print("Highest Temperature:", np.max(highs), "°C")
+print("Lowest Temperature:", np.min(lows), "°C")
+
+
+plt.figure(figsize=(10, 6))
+plt.plot(labels, highs, marker='o', color='red', label='High Temp')
+plt.plot(labels, lows, marker='o', color='blue', label='Low Temp')
+plt.axhline(y=avg_temp, color='green', linestyle='--', label='Average Temp')
+
+plt.title('Temperature Variation', fontsize=14, fontweight='bold')
+plt.xlabel('Time Period')
+plt.ylabel('Temperature (°C)')
+plt.legend()
+plt.grid(True, linestyle='--', alpha=0.6)
+plt.show()
+
+plt.figure(figsize=(10, 6))
+colors = np.linspace(0, 1, n)
+plt.scatter(labels, highs, c=colors, cmap='coolwarm', s=100, label='High Temp')
+plt.scatter(labels, lows, c=colors, cmap='viridis', s=100, label='Low Temp')
+
+plt.title('Temperature Distribution (Color Gradient)', fontsize=14, fontweight='bold')
+plt.xlabel('Time Period')
+plt.ylabel('Temperature (°C)')
+plt.legend()
+plt.grid(True, linestyle='--', alpha=0.6)
+plt.show()
+
